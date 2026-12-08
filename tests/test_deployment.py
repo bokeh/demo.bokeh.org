@@ -3,9 +3,35 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
+from typing import Any
+
+import pytest
+import yaml
 
 ROOT = Path(__file__).parents[1]
+
+
+@pytest.mark.parametrize(
+    "path", sorted((ROOT / ".github").rglob("*.yml")) + sorted((ROOT / ".github").rglob("*.yaml"))
+)
+def test_external_actions_are_pinned_to_commit_shas(path: Path) -> None:
+    def check(value: Any) -> None:
+        if isinstance(value, dict):
+            if "uses" in value:
+                action = value["uses"]
+                if not action.startswith("./"):
+                    assert re.fullmatch(r"[^@\s]+@[0-9a-f]{40}", action), (
+                        f"{path}: {action} must use a full commit SHA"
+                    )
+            for item in value.values():
+                check(item)
+        elif isinstance(value, list):
+            for item in value:
+                check(item)
+
+    check(yaml.load(path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader))
 
 
 def test_runtime_dependencies_preserve_free_threading_after_application_import() -> None:
@@ -54,7 +80,11 @@ def test_deployment_builds_the_matching_arm64_image() -> None:
 def test_container_builds_native_free_threaded_dependencies_off_image() -> None:
     dockerfile = (ROOT / "Dockerfile").read_text()
 
-    assert "FROM python:3.14-slim-trixie AS build" in dockerfile
+    python_stages = re.findall(r"^FROM (python:\S+)(?: AS (\w+))?$", dockerfile, re.MULTILINE)
+    assert len(python_stages) == 2
+    assert python_stages[0][1] == "build"
+    assert python_stages[1] == (python_stages[0][0], "")
+    assert "UV_PYTHON=3.14t" in dockerfile
     assert "apt-get install --yes --no-install-recommends build-essential" in dockerfile
     assert "COPY --from=build /opt/python /opt/python" in dockerfile
     assert "COPY --from=build /app/.venv /app/.venv" in dockerfile
