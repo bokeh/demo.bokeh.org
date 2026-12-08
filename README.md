@@ -246,6 +246,10 @@ The tests use the complete dependency set pinned in `uv.lock`:
 uv run --locked pytest
 ```
 
+Workflow checks require external GitHub Actions to use full commit SHA pins.
+Keep release-version comments beside those pins so Dependabot updates remain
+easy to review.
+
 Pass a test module or node ID to narrow the run:
 
 ```sh
