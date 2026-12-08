@@ -8,7 +8,7 @@ dependencies = [
     "boto3>=1.42,<2",
     "bokeh[extra,sampledata]==3.10.2",
     "fsspec[http]>=2026,<2027",
-    "imagecodecs>=2026,<2027",
+    "imagecodecs>=2026.11.11,<2027",
     "networkx>=3.5,<4",
     "numba>=0.61,<1",
     "numpy>=2.0,<3",
@@ -29,6 +29,7 @@ dev = [
     "pre-commit>=4,<5",
     "pyright>=1.1.411,<2",
     "pytest>=9,<10",
+    "pyyaml>=6,<7",
     "ruff>=0.15,<1",
 ]
 
