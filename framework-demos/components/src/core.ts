@@ -1,4 +1,4 @@
-import {Plotting} from "@bokeh/bokehjs"
+import {Axis, Grid, Plotting} from "@bokeh/bokehjs"
 
 export const colors = {
   coral: "#d95b43", teal: "#4f7b7c", gold: "#ecd078", violet: "#7c4b78",
@@ -14,7 +14,7 @@ export function makePlot(options: Parameters<typeof Plotting.figure>[0] = {}) {
     ...options,
   })
   plot.toolbar.logo = null
-  for (const axis of plot.axis) {
+  for (const axis of plot.select(Axis)) {
     axis.axis_line_color = "#c4b8ae"
     axis.major_tick_line_color = "#c4b8ae"
     axis.minor_tick_line_color = null
@@ -23,7 +23,7 @@ export function makePlot(options: Parameters<typeof Plotting.figure>[0] = {}) {
     axis.axis_label_text_font_style = "normal"
     axis.major_label_text_font_size = "11px"
   }
-  for (const grid of plot.grid) {
+  for (const grid of plot.select(Grid)) {
     grid.grid_line_color = "#ede6dd"
   }
   return plot
