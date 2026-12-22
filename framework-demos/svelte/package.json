@@ -14,13 +14,13 @@
   "dependencies": {
     "@bokeh/bokehjs": "4.0.0-dev.11",
     "@bokeh/svelte": "4.0.0-dev.11",
-    "svelte": "5.60.2"
+    "svelte": "5.61.1"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "7.3.3",
-    "svelte-check": "4.7.9",
-    "@types/node": "26.6.11",
+    "svelte-check": "4.8.1",
+    "@types/node": "26.6.12",
     "typescript": "5.9.3",
-    "vite": "8.4.1"
+    "vite": "8.4.4"
   }
 }

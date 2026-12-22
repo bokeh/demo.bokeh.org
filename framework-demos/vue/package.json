@@ -14,13 +14,13 @@
   "dependencies": {
     "@bokeh/bokehjs": "4.0.0-dev.11",
     "@bokeh/vue": "4.0.0-dev.11",
-    "vue": "3.5.47"
+    "vue": "3.5.48"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "6.1.1",
-    "vue-tsc": "3.4.0",
-    "@types/node": "26.6.11",
+    "@vitejs/plugin-vue": "6.1.2",
+    "vue-tsc": "3.4.3",
+    "@types/node": "26.6.12",
     "typescript": "5.9.3",
-    "vite": "8.4.1"
+    "vite": "8.4.4"
   }
 }
