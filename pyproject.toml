@@ -22,6 +22,7 @@ dependencies = [
     "datashader>=0.18,<1",
     "icechunk>=2.1,<3",
     "arraylake>=1.2,<2",
+    "pillow>=13.1,<14",
 ]
 
 [dependency-groups]
